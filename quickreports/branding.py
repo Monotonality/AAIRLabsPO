@@ -1,31 +1,30 @@
-"""Actriant brand constants and matplotlib styling.
+"""Actriant identity constants and academic matplotlib styling.
 
-Values mirror the Actriant Brand Protocol v1.0:
-https://github.com/Monotonality/Actriant (BRAND_PROTOCOL.md)
+Reports attribute work to Actriant Research Lab through text and typography.
+The report palette is deliberately grayscale; no brand colour is used in
+academic manuscripts.
 """
 
 from __future__ import annotations
 
-BRAND_ORANGE = "#E8873A"
 INK = "#000000"
 MUTED = "#666666"
-SURFACE = "#F8F8F8"
+SURFACE = "#FFFFFF"
 BORDER = "#D8D8D8"
-SERIES = (INK, MUTED, "#999999", "#CCCCCC")
-HIGHLIGHT = BRAND_ORANGE
+SERIES = (INK, MUTED, "#888888", "#BBBBBB")
+HIGHLIGHT = INK
 
 FONT_STACK = (
-    "Jost",
-    "Plus Jakarta Sans",
-    "Segoe UI",
-    "Helvetica Neue",
-    "Arial",
-    "sans-serif",
+    "Times New Roman",
+    "Nimbus Roman",
+    "Liberation Serif",
+    "DejaVu Serif",
+    "serif",
 )
 
 
 def apply_matplotlib_style() -> None:
-    """Apply the Actriant chart style to matplotlib's global rcParams."""
+    """Apply an academic, grayscale chart style to matplotlib's rcParams."""
 
     try:
         import matplotlib as mpl
@@ -36,26 +35,27 @@ def apply_matplotlib_style() -> None:
 
     mpl.rcParams.update(
         {
-            "font.family": "sans-serif",
-            "font.sans-serif": list(FONT_STACK),
+            "font.family": "serif",
+            "font.serif": list(FONT_STACK),
+            "mathtext.fontset": "stix",
             "font.size": 10,
             "text.color": INK,
-            "axes.titlesize": 12,
+            "axes.titlesize": 11,
             "axes.titleweight": "bold",
             "axes.labelsize": 10,
             "axes.labelcolor": INK,
-            "axes.edgecolor": BORDER,
-            "axes.linewidth": 0.8,
+            "axes.edgecolor": INK,
+            "axes.linewidth": 0.6,
             "axes.grid": True,
             "axes.grid.axis": "y",
             "axes.spines.top": False,
             "axes.spines.right": False,
             "axes.prop_cycle": cycler(color=list(SERIES)),
             "grid.color": BORDER,
-            "grid.linewidth": 0.8,
+            "grid.linewidth": 0.5,
             "grid.linestyle": "-",
-            "xtick.color": MUTED,
-            "ytick.color": MUTED,
+            "xtick.color": INK,
+            "ytick.color": INK,
             "xtick.labelsize": 9,
             "ytick.labelsize": 9,
             "figure.facecolor": "#FFFFFF",

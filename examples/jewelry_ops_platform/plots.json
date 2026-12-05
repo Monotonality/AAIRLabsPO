@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "line",
+    "file": "cbp_jewelry_establishments.png",
+    "title": "U.S. Jewelry Store Employer Establishments (CBP)",
+    "x": ["2017", "2018", "2019", "2020", "2021", "2022", "2023"],
+    "y": [21300, 21060, 20477, 19875, 19336, 19348, 19897],
+    "xlabel": "Year",
+    "ylabel": "Establishments",
+    "caption": "County Business Patterns employer establishments for jewelry stores (legacy NAICS 448310 series)."
+  },
+  {
+    "kind": "bar",
+    "file": "tam_sam_som_base.png",
+    "title": "Base-Case Annual Software Opportunity (USD millions)",
+    "x": ["TAM", "SAM total", "SOM yr-5"],
+    "y": [55.7, 46.8, 1.4],
+    "xlabel": "Layer",
+    "ylabel": "USD millions / year",
+    "caption": "Actriant bottom-up model: TAM uses 19,897 establishments at $2,800 blended spend; SAM and SOM follow Section~\\ref{sec:market_sizing} and Table~\\ref{tab:model_parameters}."
+  },
+  {
+    "kind": "bar",
+    "file": "specialty_saas_price_bands.png",
+    "title": "Published Specialty Jewelry SaaS Starting Prices",
+    "x": ["WJewel", "PIRO", "Jewel360", "Clarity", "Pavilion", "BusinessMind", "Flawless"],
+    "y": [159, 169, 199, 249, 299, 349, 500],
+    "xlabel": "Vendor (published starting plan)",
+    "ylabel": "USD / month",
+    "caption": "Published starting list prices compiled November 2026; higher Pavilion/BusinessMind tiers and add-ons not shown."
+  }
+]

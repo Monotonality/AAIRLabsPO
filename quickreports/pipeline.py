@@ -19,7 +19,10 @@ from quickreports.config import (
     DEFAULT_WRITER_MODEL,
     Settings,
 )
+from quickreports.formats import DEFAULT_FORMAT, get_format
 from quickreports.llm.client import LLMClient
+from quickreports.metadata import ReportMetadata, load_metadata
+from quickreports.naming import ReportId, build_report_id
 from quickreports.utils.files import copy_tree, ensure_dir, write_json
 from quickreports.utils.latex import find_latex_compiler
 
@@ -44,9 +47,14 @@ class PipelineConfig:
     max_reflections: int = 3
     compile_pdf: bool = True
     dry_run: bool = False
-    client: str = ""
-    classification: str = "Confidential"
+    report_format: str = DEFAULT_FORMAT
     report_date: str | None = None
+    report_type: str | None = None
+    report_subtype: str | None = None
+    access: str | None = "P"
+    report_slug: str | None = None
+    report_sequence: int | None = None
+    metadata_filename: str = "metadata.json"
 
     def __post_init__(self) -> None:
         self.raw_materials_dir = Path(self.raw_materials_dir).expanduser()
@@ -77,6 +85,7 @@ class PipelineResult:
     literature: LiteratureResult
     refinement: RefinementResult
     summary_path: Path
+    report_id: ReportId | None = None
 
 
 @dataclass
@@ -118,7 +127,31 @@ class Pipeline:
             errors.append(f"LaTeX template not found: {config.template_tex_path}")
         if not config.guidelines_path.is_file():
             errors.append(f"Guidelines file not found: {config.guidelines_path}")
+        try:
+            get_format(config.report_format)
+        except ValueError as exc:
+            errors.append(str(exc))
+        try:
+            self.resolve_report_id()
+        except ValueError as exc:
+            errors.append(str(exc))
         return errors
+
+    def load_metadata(self) -> ReportMetadata:
+        return load_metadata(self.config.raw_materials_dir / self.config.metadata_filename)
+
+    def resolve_report_id(self, *, title: str | None = None) -> ReportId:
+        meta = self.load_metadata()
+        return build_report_id(
+            report_type=self.config.report_type or meta.report_type,
+            report_subtype=self.config.report_subtype or meta.report_subtype,
+            access=self.config.access or meta.access or "P",
+            report_date=self.config.report_date or meta.report_date,
+            sequence=self.config.report_sequence or meta.sequence,
+            slug=self.config.report_slug or meta.slug,
+            title=title or meta.title,
+            outputs_dir=Path.cwd() / "outputs",
+        )
 
     def plan(self) -> str:
         errors = self.validate()
@@ -126,7 +159,11 @@ class Pipeline:
             raise PipelineError("\n".join(errors))
 
         cutoff = self.config.research_cutoff or datetime.now().strftime("%Y-%m")
+        report_format = get_format(self.config.report_format)
         compiler = find_latex_compiler() or "not found (PDF will be skipped)"
+        report_id = self.resolve_report_id()
+        meta = self.load_metadata()
+        author_names = ", ".join(author.name for author in meta.authors) or "(lab attribution)"
         return "\n".join(
             [
                 "ActriantQuickReports plan",
@@ -136,12 +173,14 @@ class Pipeline:
                 f"  experimental   : {self.config.experimental_log_path}",
                 f"  template       : {self.config.template_dir}",
                 f"  output         : {self.config.output_dir}",
+                f"  report id      : {report_id.stem}",
+                f"  authors        : {author_names}",
                 f"  writer model   : {self.config.writer_model}",
                 f"  reflection     : {self.config.reflection_model}",
                 f"  research cutoff: {cutoff}",
+                f"  format         : {report_format.label} "
+                f"({', '.join(report_format.sections)})",
                 f"  plotting       : {'on' if self.config.use_plotting else 'off'}",
-                f"  classification : {self.config.classification}",
-                f"  client         : {self.config.client or '(none)'}",
                 f"  latex          : {compiler}",
                 "  stages         : outline -> literature -> plotting -> "
                 "section writing -> refinement",
@@ -157,6 +196,9 @@ class Pipeline:
             raise PipelineError("\n".join(errors))
 
         context = self._prepare()
+        report_format = get_format(self.config.report_format)
+        meta = self.load_metadata()
+        report_date = self.config.report_date or meta.report_date
 
         llm = LLMClient(self.settings)
 
@@ -169,19 +211,23 @@ class Pipeline:
             guidelines_path=context.guidelines_path,
             output_path=outline_path,
             model=self.config.writer_model,
+            report_format=report_format,
         )
+        report_id = self.resolve_report_id(title=str(outline.get("title") or meta.title or ""))
 
         literature_agent = LiteratureAgent(
             llm,
             scholar_api_key=self.settings.semantic_scholar_api_key,
             logger=self.logger,
         )
+        sources_path = context.raw_materials_dir / "sources.json"
         literature = literature_agent.run(
             idea_path=context.idea_path,
             outline=outline,
             output_dir=context.base_dir / "literature_agent_output",
             research_cutoff=context.research_cutoff,
             model=self.config.writer_model,
+            sources_path=sources_path if sources_path.is_file() else None,
         )
         shutil.copy2(literature.references_path, context.latex_writeup_dir / "references.bib")
 
@@ -205,9 +251,12 @@ class Pipeline:
             figures_info_path=context.latex_writeup_dir / "figures" / "info.json",
             output_path=raw_draft_path,
             model=self.config.writer_model,
-            client=self.config.client,
-            classification=self.config.classification,
-            report_date=self.config.report_date,
+            report_format=report_format,
+            report_date=report_date,
+            authors=meta.authors,
+            report_id=report_id,
+            release_date=meta.release_date or report_date,
+            release_status=meta.release_status,
         )
 
         refinement_workdir = context.base_dir / "content_refinement_workdir"
@@ -223,16 +272,23 @@ class Pipeline:
             guidelines_path=context.guidelines_path,
             work_dir=refinement_workdir,
             model=self.config.reflection_model,
+            report_format=report_format,
             max_reflections=self.config.max_reflections,
             compile_pdf=self.config.compile_pdf,
         )
 
         final_tex = context.base_dir / "final_paper.tex"
         shutil.copy2(refinement.final_tex, final_tex)
+        named_tex = context.base_dir / report_id.tex_name
+        shutil.copy2(refinement.final_tex, named_tex)
+
         final_pdf: Path | None = None
+        named_pdf: Path | None = None
         if refinement.pdf and refinement.pdf.exists():
             final_pdf = context.base_dir / "final_paper.pdf"
             shutil.copy2(refinement.pdf, final_pdf)
+            named_pdf = context.base_dir / report_id.pdf_name
+            shutil.copy2(refinement.pdf, named_pdf)
 
         summary_path = context.base_dir / "run_summary.json"
         write_json(
@@ -240,23 +296,31 @@ class Pipeline:
             {
                 "version": __version__,
                 "generated_at": datetime.now().isoformat(timespec="seconds"),
+                "report_id": report_id.to_dict(),
                 "config": {
                     "raw_materials_dir": str(self.config.raw_materials_dir),
                     "template_dir": str(self.config.template_dir),
                     "writer_model": self.config.writer_model,
                     "reflection_model": self.config.reflection_model,
                     "research_cutoff": context.research_cutoff,
+                    "report_format": report_format.key,
+                    "report_date": report_date,
+                    "release_date": meta.release_date or report_date,
+                    "release_status": meta.release_status or "released",
                     "use_plotting": self.config.use_plotting,
                     "max_reflections": self.config.max_reflections,
-                    "client": self.config.client,
-                    "classification": self.config.classification,
                 },
                 "title": outline.get("title", ""),
+                "authors": [
+                    {"name": author.name, "title": author.title, "email": author.email}
+                    for author in meta.authors
+                ],
                 "citations": literature.count,
                 "figures": len(context.figures),
                 "reflection_rounds": refinement.rounds,
                 "best_score": refinement.best_score,
-                "final_pdf": str(final_pdf) if final_pdf else None,
+                "final_pdf": str(named_pdf or final_pdf) if (named_pdf or final_pdf) else None,
+                "final_tex": str(named_tex),
             },
         )
 
@@ -266,6 +330,7 @@ class Pipeline:
             literature=literature,
             refinement=refinement,
             summary_path=summary_path,
+            report_id=report_id,
         )
 
     def _prepare(self) -> _Context:

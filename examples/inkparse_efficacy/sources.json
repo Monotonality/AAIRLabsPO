@@ -1,0 +1,46 @@
+[
+  {
+    "title": "Handwritten Optical Character Recognition (OCR): A Comprehensive Systematic Literature Review (SLR)",
+    "authors": ["Memon, J.", "Sami, M.", "Khan, R. A.", "Uddin, M."],
+    "year": 2020,
+    "entry_type": "article",
+    "venue": "IEEE Access",
+    "doi": "10.1109/ACCESS.2020.3012542",
+    "note": "Survey of handwritten OCR pipelines and accuracy/latency trade-offs relevant to document digitization workflows."
+  },
+  {
+    "title": "A Survey on Deep Learning for Named Entity Recognition",
+    "authors": ["Li, J.", "Sun, A.", "Han, J.", "Li, C."],
+    "year": 2022,
+    "entry_type": "article",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "doi": "10.1109/TKDE.2020.2981314",
+    "note": "Entity/field extraction methods used when structured forms are recovered from noisy text."
+  },
+  {
+    "title": "Human-in-the-Loop Machine Learning: A State of the Art",
+    "authors": ["Wu, X.", "Xiao, L.", "Sun, Y.", "Zhang, J.", "Ma, T.", "He, L."],
+    "year": 2022,
+    "entry_type": "article",
+    "venue": "Foundations and Trends in Human-Computer Interaction",
+    "note": "HITL review as a reliability layer when automated extraction is imperfect."
+  },
+  {
+    "title": "Amazon Textract Pricing",
+    "authors": ["Amazon Web Services"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "aws.amazon.com",
+    "url": "https://aws.amazon.com/textract/pricing/",
+    "note": "Commercial OCR list pricing benchmark for comparing unit AI cost against measured InkParse token spend."
+  },
+  {
+    "title": "Sample Digitization Pricing",
+    "authors": ["U.S. National Archives and Records Administration"],
+    "year": 2020,
+    "entry_type": "misc",
+    "venue": "archives.gov",
+    "url": "https://www.archives.gov/files/sample-digitization-pricing.pdf",
+    "note": "Public-sector scanning and keying cost ranges as an external labor-cost sanity check."
+  }
+]

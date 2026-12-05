@@ -7,25 +7,39 @@ from pathlib import Path
 from typing import Any
 
 from quickreports.agents.base import BaseAgent
+from quickreports.formats import ReportFormat
 from quickreports.llm.client import LLMClient
 from quickreports.utils.files import read_json, read_text, write_json, write_text
 from quickreports.utils.latex import compile_latex
 from quickreports.utils.text import strip_code_fences
 
-REVIEW_SYSTEM = """You are a rigorous, constructive reviewer. Evaluate the report
-against its guidelines and raw materials. Return JSON only:
-{"score": <number 0-10>, "summary": "string", "issues": ["string", ...]}
-Focus on factual fidelity, completeness, structure, clarity, and professional
-tone. The document carries Actriant branding; do not ask to remove the cover
-page, logo assets, headers, footers, or brand colours. Do not invent problems;
-leave issues empty when the draft is acceptable."""
+REVIEW_SYSTEM_TEMPLATE = """You are a rigorous, constructive reviewer for an
+academic manuscript written for Actriant Research Lab.
 
-REVISE_SYSTEM = """You are the Content Refinement Agent. Revise the LaTeX
-document to resolve the reviewer's issues while preserving every verified fact.
-Return the complete revised LaTeX document only, with no commentary and no
-markdown fences. Keep citation keys valid, keep the document compilable, and
-preserve all Actriant branding exactly: cover page, wordmark/mark images, brand
-colours, headers, and footers."""
+Target format: {label}
+Required top-level sections, in order: {sections}
+Format guidance: {guidance}
+
+Evaluate the manuscript against its guidelines and raw materials. Return JSON
+only:
+{{"score": <number 0-10>, "summary": "string", "issues": ["string", ...]}}
+Focus on factual fidelity, completeness, structure, clarity, and academic tone.
+The Actriant brand is the attribution "Actriant Research Lab"; do not ask for a
+marketing cover page, logo assets, headers, footers, or a colour scheme. Do not
+invent problems; leave issues empty when the draft is acceptable."""
+
+REVISE_SYSTEM_TEMPLATE = """You are the Content Refinement Agent for an academic
+manuscript written for Actriant Research Lab.
+
+Target format: {label}
+Required top-level sections, in order: {sections}
+Format guidance: {guidance}
+
+Revise the LaTeX document to resolve the reviewer's issues while preserving every
+verified fact. Return the complete revised LaTeX document only, with no
+commentary and no markdown fences. Keep citation keys valid, keep the document
+compilable, and preserve the academic layout and the "Actriant Research Lab"
+attribution exactly. Do not add a marketing cover page or a colour scheme."""
 
 
 @dataclass
@@ -52,6 +66,7 @@ class RefinementAgent(BaseAgent):
         guidelines_path: Path,
         work_dir: Path,
         model: str,
+        report_format: ReportFormat,
         max_reflections: int = 3,
         compile_pdf: bool = True,
     ) -> RefinementResult:
@@ -69,6 +84,7 @@ class RefinementAgent(BaseAgent):
                 citation_map_path=citation_map_path,
                 guidelines_path=guidelines_path,
                 model=model,
+                report_format=report_format,
             )
             score = _as_score(review.get("score"))
             issues = review.get("issues") or []
@@ -98,6 +114,7 @@ class RefinementAgent(BaseAgent):
                 experimental_log_path=experimental_log_path,
                 guidelines_path=guidelines_path,
                 model=model,
+                report_format=report_format,
             )
 
         final_tex = write_text(work_dir / "final_paper.tex", best)
@@ -120,6 +137,7 @@ class RefinementAgent(BaseAgent):
         citation_map_path: Path,
         guidelines_path: Path,
         model: str,
+        report_format: ReportFormat,
     ) -> dict[str, Any]:
         citations = read_json(citation_map_path, default={}) or {}
         allowed = [
@@ -127,7 +145,15 @@ class RefinementAgent(BaseAgent):
             for entry in citations.values()
             if isinstance(entry, dict) and entry.get("key")
         ]
-        prompt = f"""# Report Guidelines
+        system_instruction = REVIEW_SYSTEM_TEMPLATE.format(
+            label=report_format.label,
+            sections=report_format.section_list,
+            guidance=report_format.guidance,
+        )
+        prompt = f"""# Target Format
+{report_format.label}: {report_format.section_list}
+
+# Report Guidelines
 {read_text(guidelines_path)}
 
 # Experimental Log (source of truth for numbers)
@@ -144,7 +170,7 @@ Review the document and return the JSON verdict."""
         data = self.llm.generate_json(
             prompt,
             model=model,
-            system_instruction=REVIEW_SYSTEM,
+            system_instruction=system_instruction,
             temperature=0.2,
         )
         if not isinstance(data, dict):
@@ -159,8 +185,17 @@ Review the document and return the JSON verdict."""
         experimental_log_path: Path,
         guidelines_path: Path,
         model: str,
+        report_format: ReportFormat,
     ) -> str:
-        prompt = f"""# Report Guidelines
+        system_instruction = REVISE_SYSTEM_TEMPLATE.format(
+            label=report_format.label,
+            sections=report_format.section_list,
+            guidance=report_format.guidance,
+        )
+        prompt = f"""# Target Format
+{report_format.label}: {report_format.section_list}
+
+# Report Guidelines
 {read_text(guidelines_path)}
 
 # Experimental Log (source of truth for numbers)
@@ -177,15 +212,15 @@ Return the complete revised LaTeX document."""
         text = self.llm.generate(
             prompt,
             model=model,
-            system_instruction=REVISE_SYSTEM,
+            system_instruction=system_instruction,
             temperature=0.4,
         )
         revised = strip_code_fences(text).strip()
         if "\\documentclass" not in revised or "\\end{document}" not in revised:
             self.warn("Revision looked malformed; keeping the previous draft")
             return latex
-        if "actriant-wordmark" in latex and "actriant-wordmark" not in revised:
-            self.warn("Revision dropped Actriant branding; keeping the previous draft")
+        if "Actriant Research Lab" in latex and "Actriant Research Lab" not in revised:
+            self.warn("Revision dropped the Actriant Research Lab attribution; keeping the previous draft")
             return latex
         return revised + "\n"
 

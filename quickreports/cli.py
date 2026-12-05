@@ -3,12 +3,14 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-from datetime import datetime
 from pathlib import Path
 
 from quickreports import __version__
 from quickreports.config import Settings
+from quickreports.formats import DEFAULT_FORMAT, FORMATS
 from quickreports.llm.client import LLMError
+from quickreports.metadata import load_metadata
+from quickreports.naming import REPORT_SUBTYPES, REPORT_TYPES, build_report_id
 from quickreports.pipeline import Pipeline, PipelineConfig, PipelineError
 from quickreports.utils.scholar import ScholarError
 
@@ -36,7 +38,10 @@ def build_parser(settings: Settings) -> argparse.ArgumentParser:
     parser.add_argument(
         "--output-dir",
         default=None,
-        help="Where to write the report (defaults to outputs/report-<timestamp>).",
+        help=(
+            "Where to write the report. Defaults to outputs/<ACTRL-id> using the "
+            "Actriant Research Lab naming schema."
+        ),
     )
     parser.add_argument(
         "--idea-filename",
@@ -79,19 +84,45 @@ def build_parser(settings: Settings) -> argparse.ArgumentParser:
         help="Render declarative plots.json specs with matplotlib.",
     )
     parser.add_argument(
-        "--client",
-        default="",
-        help="Optional client name shown on the cover page.",
-    )
-    parser.add_argument(
-        "--classification",
-        default="Confidential",
-        help="Classification label shown on the cover and footer.",
+        "--format",
+        dest="report_format",
+        choices=tuple(sorted(FORMATS)),
+        default=DEFAULT_FORMAT,
+        help="Academic report structure (default: imrad).",
     )
     parser.add_argument(
         "--report-date",
         default=None,
-        help="Override the cover date, e.g. '5 December 2026'.",
+        help="Override the manuscript date, e.g. '5 December 2026'.",
+    )
+    parser.add_argument(
+        "--report-type",
+        choices=tuple(sorted(REPORT_TYPES)),
+        default=None,
+        help="ACTRL type code category (default from metadata.json or market-review).",
+    )
+    parser.add_argument(
+        "--report-subtype",
+        choices=tuple(sorted(REPORT_SUBTYPES)),
+        default=None,
+        help="ACTRL subtype code category (default from metadata.json or vertical-saas).",
+    )
+    parser.add_argument(
+        "--access",
+        choices=("P", "I", "C"),
+        default=None,
+        help="Distribution tier: P=public, I=internal, C=client-confidential.",
+    )
+    parser.add_argument(
+        "--slug",
+        default=None,
+        help="Short kebab Title-Case slug for the ACTRL filename.",
+    )
+    parser.add_argument(
+        "--sequence",
+        type=int,
+        default=None,
+        help="Two-digit sequence override (01-99). Auto-assigned when omitted.",
     )
     parser.add_argument(
         "--max-reflections",
@@ -125,13 +156,26 @@ def main(argv: list[str] | None = None) -> int:
     )
     logger = logging.getLogger("quickreports.pipeline")
 
+    raw_materials_dir = Path(args.raw_materials_dir)
+    meta = load_metadata(raw_materials_dir / "metadata.json")
+    report_date = args.report_date or meta.report_date
+    report_id = build_report_id(
+        report_type=args.report_type or meta.report_type,
+        report_subtype=args.report_subtype or meta.report_subtype,
+        access=args.access or meta.access or "P",
+        report_date=report_date,
+        sequence=args.sequence if args.sequence is not None else meta.sequence,
+        slug=args.slug or meta.slug,
+        title=meta.title,
+        outputs_dir=Path.cwd() / "outputs",
+    )
+
     output_dir = args.output_dir
     if not output_dir:
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        output_dir = str(Path.cwd() / "outputs" / f"report-{stamp}")
+        output_dir = str(Path.cwd() / "outputs" / report_id.stem)
 
     config = PipelineConfig(
-        raw_materials_dir=Path(args.raw_materials_dir),
+        raw_materials_dir=raw_materials_dir,
         template_dir=Path(args.template_dir),
         output_dir=Path(output_dir),
         idea_filename=args.idea_filename,
@@ -145,9 +189,13 @@ def main(argv: list[str] | None = None) -> int:
         max_reflections=max(0, args.max_reflections),
         compile_pdf=not args.no_compile,
         dry_run=args.dry_run,
-        client=args.client,
-        classification=args.classification,
-        report_date=args.report_date,
+        report_format=args.report_format,
+        report_date=report_date,
+        report_type=args.report_type or meta.report_type,
+        report_subtype=args.report_subtype or meta.report_subtype,
+        access=args.access or meta.access or "P",
+        report_slug=args.slug or meta.slug or report_id.slug,
+        report_sequence=report_id.sequence,
     )
 
     pipeline = Pipeline(config, settings, logger)
@@ -167,6 +215,8 @@ def main(argv: list[str] | None = None) -> int:
 
     print("\nReport complete")
     print(f"  output       : {result.output_dir}")
+    if result.report_id:
+        print(f"  report id    : {result.report_id.stem}")
     print(f"  citations    : {result.literature.count}")
     print(f"  rounds       : {result.refinement.rounds}")
     print(f"  final .tex   : {result.refinement.final_tex}")

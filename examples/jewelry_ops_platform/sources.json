@@ -1,0 +1,92 @@
+[
+  {
+    "title": "County Business Patterns: Jewelry Stores Employer Establishments",
+    "authors": ["U.S. Census Bureau"],
+    "year": 2023,
+    "entry_type": "misc",
+    "venue": "U.S. Census Bureau County Business Patterns",
+    "url": "https://data.census.gov/profile?g=010XX00US&codeset=naics~44831",
+    "note": "19,897 employer establishments; 106,903 paid employees; NAICS 44831 profile."
+  },
+  {
+    "title": "Jewelry Retailers Industry Primer (NAICS 458310)",
+    "authors": ["Histometrics"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "Histometrics industry primers",
+    "url": "https://www.histometrics.com/primers/458310",
+    "note": "Compiles Economic Census 2022 firm count 15,556 and receipts $48.306B alongside CBP establishment data."
+  },
+  {
+    "title": "U.S. Jewelry Store Count Continues Decline, Drops Below 16,700",
+    "authors": ["Jewelers Board of Trade"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "Jewelers Board of Trade Vital Statistics Q1 2026 (trade press summary)",
+    "url": "https://www.blajournal.com/en/us-jewelry-store-count-continues-decline-drops-below-16-700",
+    "note": "16,667 U.S. retail jewelry businesses at end of Q1 2026; -2.4% year over year."
+  },
+  {
+    "title": "Jewelry POS Pricing: What Each System Publishes",
+    "authors": ["Best Jewelry Store POS"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "bestjewelrystorepos.com",
+    "url": "https://www.bestjewelrystorepos.com/jewelry-pos-pricing/",
+    "note": "Published specialty and horizontal jewelry POS list prices checked 15 November 2026."
+  },
+  {
+    "title": "Jewelry Shopkeeper Software Pricing by Packages and by Individual Program Modules",
+    "authors": ["Compulink Management Center"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "jewelryshopkeeper.com",
+    "url": "https://www.jewelryshopkeeper.com/home/pricing.htm",
+    "note": "One-time licenses from about $1,195 to $3,995."
+  },
+  {
+    "title": "EDGE Software Pricing",
+    "authors": ["Abbott and Shapiro"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "G2 / provider pricing materials",
+    "url": "https://www.g2.com/products/edge/pricing",
+    "note": "The Edge single-workstation package $4,600; three-workstation $5,700."
+  },
+  {
+    "title": "The Real Cost of Jewelry Software: What You Actually Pay",
+    "authors": ["Hagop Imasdounian"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "JewelOps",
+    "url": "https://www.getjewelops.com/blog/real-cost-jewelry-software",
+    "note": "Directional independent-store software stack TCO roughly $15,000 to $26,000 year one including bolt-ons."
+  },
+  {
+    "title": "Vertical SaaS CAC Payback: Channel Partnerships, Longer Cycles, and the 12-18 Month Bar",
+    "authors": ["MRR Canvas"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "mrrcanvas.com",
+    "url": "https://mrrcanvas.com/cac-payback/vertical-saas/",
+    "note": "Vertical SaaS CAC often $500-$3,000; operator-grade payback 12-18 months; channel take-rates 20-40% of year-one revenue."
+  },
+  {
+    "title": "Machine Shop Software Cost in 2026: Real Price Ranges by Category",
+    "authors": ["Traveler ERP"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "travelererp.com",
+    "url": "https://travelererp.com/guides/machine-shop-software-cost",
+    "note": "Adjacent job-shop software pricing: cloud challengers often hundreds per month plus substantial implementation fees."
+  },
+  {
+    "title": "Global Jewelry Store Management Software Market Insights, Forecast to 2030",
+    "authors": ["Valuates Reports"],
+    "year": 2024,
+    "entry_type": "techreport",
+    "venue": "Valuates Reports",
+    "url": "https://reports.valuates.com/market-reports/QYRE-Auto-14L2693/global-jewelry-store-management-software",
+    "note": "Directional global category size $212M in 2024 toward $345.9M by 2030 (CAGR 8.5%); not a U.S. custom-order ops TAM."
+  }
+]

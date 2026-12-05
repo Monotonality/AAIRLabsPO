@@ -1,0 +1,22 @@
+{
+  "title": "Efficacy of Human-in-the-Loop OCR for Handwritten Jewelry Record Digitization",
+  "report_date": "13 November 2026",
+  "release": {
+    "status": "released",
+    "date": "13 November 2026"
+  },
+  "authors": [
+    {
+      "name": "Adam Torres",
+      "title": "Chief Executive Officer",
+      "email": "adam.torres@actriant.com"
+    }
+  ],
+  "naming": {
+    "type": "case-study",
+    "subtype": "applied-ai",
+    "access": "P",
+    "slug": "InkParse-Efficacy",
+    "sequence": 1
+  }
+}

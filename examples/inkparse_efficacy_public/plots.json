@@ -1,0 +1,48 @@
+[
+  {
+    "kind": "bar",
+    "file": "inkparse_mean_duration.png",
+    "title": "Mean Open-to-Submit Duration by Condition",
+    "x": ["Control", "HITL"],
+    "y": [63.62, 26.07],
+    "highlight": "HITL",
+    "xlabel": "Condition",
+    "ylabel": "Mean duration (s)",
+    "caption": "Mean open-to-submit duration on 258 paired cards. Control 63.62 s; experimental HITL OCR 26.07 s (59.0 percent reduction)."
+  },
+  {
+    "kind": "bar",
+    "file": "inkparse_percentile_duration.png",
+    "title": "Duration Percentiles by Condition",
+    "x": ["C-P10", "C-P50", "C-P90", "E-P10", "E-P50", "E-P90"],
+    "y": [42.3, 59.3, 87.4, 16.2, 24.9, 37.7],
+    "highlight": "E-P50",
+    "figsize": [8.2, 4.1],
+    "xlabel": "Condition percentile (C = control, E = experimental)",
+    "ylabel": "Duration (s)",
+    "caption": "P10 / median / P90 open-to-submit times for control (C) and experimental (E) on the paired 258-card corpus."
+  },
+  {
+    "kind": "bar",
+    "file": "inkparse_field_error_marks.png",
+    "title": "Field-Level Wrong Marks on Audited Experimental Records",
+    "x": ["Name", "Phone", "Date", "Promised", "Instr.", "Price"],
+    "y": [8, 8, 6, 70, 10, 23],
+    "highlight": "Promised",
+    "figsize": [7.5, 4.2],
+    "xlabel": "Schema field",
+    "ylabel": "Records marked wrong",
+    "caption": "Field-level wrong marks among 258 audited experimental records (125 marks total). Date-promised errors are dominated by novel relative formats (69 of 70)."
+  },
+  {
+    "kind": "bar",
+    "file": "inkparse_roi_hours_50k.png",
+    "title": "Projected Labor Hours for a 50k-Card Backfill",
+    "x": ["Manual", "HITL"],
+    "y": [883.6, 380.3],
+    "highlight": "HITL",
+    "xlabel": "Scenario",
+    "ylabel": "Labor hours",
+    "caption": "Projected hours for $X = 50{,}000$ cards using measured means and record-level major error rate $E = 0.035$: baseline 883.6 h versus expected HITL 380.3 h."
+  }
+]

@@ -2,8 +2,17 @@
 
 A Python port of the [PaperOrchestra](https://github.com/google-research/paper-orchestra)
 multi-agent pipeline. It turns unstructured raw materials (an idea plus an
-experimental/observations log) into a polished LaTeX report, optionally compiled
-to PDF.
+experimental/observations log) into a professional academic LaTeX manuscript,
+optionally compiled to PDF.
+
+Reports are written as one of four academic formats, selected with `--format`:
+
+- `imrad` (default) - Introduction, Methods, Results, Discussion, Conclusion
+- `literature-review` - Introduction, Review Methodology, Findings, Discussion,
+  Conclusion
+- `case-study` - Introduction, Background, Case Description, Analysis, Lessons
+  Learned, Conclusion
+- `brief-report` - Introduction, Methods, Results, Discussion
 
 The pipeline mirrors PaperOrchestra's five stages:
 
@@ -36,16 +45,15 @@ Copy `.env.example` to `.env` and add the credentials for the provider you use:
 # Validate inputs and print the plan without calling an LLM
 python -m quickreports --raw-materials-dir examples/demo_report --dry-run
 
-# Full run against the bundled generic template
+# Full run against the bundled academic template
 python -m quickreports --raw-materials-dir examples/demo_report
 
-# Use your own template, enable plotting, write to a specific folder
+# Select a format, enable plotting, write to a specific folder
 python -m quickreports \
   --raw-materials-dir path/to/materials \
   --template-dir path/to/template \
+  --format case-study \
   --use-plotting \
-  --client "Acme Corp" \
-  --classification Confidential \
   --output-dir outputs/my-report
 ```
 
@@ -82,26 +90,32 @@ A template directory contains:
 - `guidelines.md` - formatting/content guidance (required)
 - `references.bib` - seeded bibliography (optional)
 
-A branded Actriant template ships inside `quickreports/templates/generic` and is
-used by default.
+An academic Actriant Research Lab template ships inside
+`quickreports/templates/generic` and is used by default. The `assets/` folder
+holds the standalone A-mark and the current horizontal and stacked wordmarks in
+light and dark SVG variants (`WORDMARKS.md` documents their geometry and
+colour). These are kept for non-report brand surfaces; the manuscript template
+does not use logos or brand colours.
 
-## Actriant branding
+## Actriant attribution
 
-The default template is a branded shell with a cover page, wordmark and mark,
-brand-orange accent rules, a running header, a confidentiality footer, and clean
-`booktabs` tables. Brand assets live in `templates/generic/assets/`.
+The default template is a conventional single-column research paper: title
+block, abstract, keywords, numbered sections, running header, and references.
+It is attributed to **Actriant Research Lab** (Actriant LLC). Branding is
+textual and typographic rather than a colour scheme; the manuscript deliberately
+uses a Times-style serif face and grayscale figures.
 
 When `template.tex` contains `<<MARKER>>` tokens, the Section Writing agent
-returns only the report body and the pipeline fills the shell, so branding cannot
-be lost during generation. Supported markers: `<<TITLE>>`, `<<SUBTITLE>>`,
-`<<SHORT_TITLE>>`, `<<PDF_TITLE>>`, `<<DATE>>`, `<<CLASSIFICATION>>`,
-`<<CLIENT_ROW>>`, `<<ABSTRACT>>`, `<<BODY>>`, `<<BIBLIOGRAPHY>>`. Custom
-templates without markers fall back to full-document mode.
+returns only the report body and the pipeline fills the shell, so the academic
+layout and attribution cannot be lost during generation. Supported markers:
+`<<TITLE>>`, `<<SUBTITLE_BLOCK>>`, `<<SHORT_TITLE>>`, `<<PDF_TITLE>>`,
+`<<PDF_AUTHOR>>`, `<<AUTHOR_BLOCK>>`, `<<DATE>>`, `<<RELEASE_BLOCK>>`,
+`<<ABSTRACT>>`, `<<KEYWORDS>>`, `<<BODY>>`, `<<BIBLIOGRAPHY>>`. Custom templates
+without markers fall back to full-document mode.
 
-Chart colours and matplotlib styling are centralised in
-`quickreports/branding.py` (black/grey series with an Actriant-orange
-highlight). Use `--client`, `--classification`, and `--report-date` to set the
-cover metadata.
+Chart styling is centralised in `quickreports/branding.py` as a print-friendly
+grayscale series. Use `--format` and `--report-date` to select the structure and
+override the manuscript date.
 
 ## Output layout
 
@@ -119,6 +133,8 @@ outputs/report-<timestamp>/
 
 ## Differences from PaperOrchestra
 
+- Reports use one of four academic formats (IMRaD, Literature Review, Case Study,
+  or Brief Report) selected with `--format`.
 - Literature discovery calls the Semantic Scholar search API directly instead
   of an LLM web-search tool; the LLM only proposes queries.
 - Plotting renders declarative `plots.json` specs with matplotlib. PaperBanana

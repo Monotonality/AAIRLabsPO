@@ -1,0 +1,32 @@
+{
+  "title": "Custom-Order Lifecycle and Store Operations Software in Specialty Jewelry Retail",
+  "report_date": "5 December 2026",
+  "release": {
+    "status": "released",
+    "date": "5 December 2026"
+  },
+  "authors": [
+    {
+      "name": "Andrew Sanders",
+      "title": "Director of Research",
+      "email": "andrew.sanders@actriant.com"
+    },
+    {
+      "name": "Ralph Goodwin",
+      "title": "Associate Market Analyst",
+      "email": "ralph.goodwin@actriant.com"
+    },
+    {
+      "name": "Joseph Uzoigwe",
+      "title": "Associate Solutions Engineer",
+      "email": "joseph.uzoigwe@actriant.com"
+    }
+  ],
+  "naming": {
+    "type": "market-review",
+    "subtype": "vertical-saas",
+    "access": "P",
+    "slug": "Jewelry-Custom-Order-OS",
+    "sequence": 1
+  }
+}

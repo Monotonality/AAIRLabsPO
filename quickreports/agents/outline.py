@@ -5,35 +5,42 @@ from pathlib import Path
 from typing import Any
 
 from quickreports.agents.base import BaseAgent
+from quickreports.formats import ReportFormat
 from quickreports.llm.client import LLMClient
 from quickreports.utils.files import read_text, write_json
 
-SYSTEM_PROMPT = """You are the Outline Agent in a multi-agent report-writing pipeline.
-You read raw pre-writing materials and produce a disciplined JSON plan for the
-rest of the pipeline. Return JSON only, with no prose or markdown fences.
+SYSTEM_TEMPLATE = """You are the Outline Agent in a multi-agent academic report
+pipeline. You read raw pre-writing materials and produce a disciplined JSON plan
+for the rest of the pipeline. Return JSON only, with no prose or markdown fences.
+
+Target format: {label}
+Required top-level sections, in order: {sections}
+Format guidance: {guidance}
 
 Required schema:
-{
+{{
   "title": "string",
   "abstract_bullets": ["string"],
   "visualization_plan": [
-    {"name": "string", "kind": "bar|line|diagram", "description": "string",
-     "data_source": "string"}
+    {{"name": "string", "kind": "bar|line|diagram", "description": "string",
+     "data_source": "string"}}
   ],
-  "literature_strategy": {
+  "literature_strategy": {{
     "macro_context": "string",
     "queries": ["string"],
     "citation_hints": ["string"]
-  },
+  }},
   "section_plan": [
-    {"heading": "string", "bullets": ["string"]}
+    {{"heading": "string", "bullets": ["string"]}}
   ]
-}
+}}
 
 Rules:
+- Use exactly the required top-level sections, with the same names and order.
 - Ground every plan item in the supplied materials.
+- Write for an academic audience; avoid marketing language.
 - Literature queries must be short, specific search strings (5-8 of them).
-- Do not invent experimental numbers.
+- Do not invent experimental numbers, citations, or results.
 """
 
 
@@ -52,9 +59,18 @@ class OutlineAgent(BaseAgent):
         guidelines_path: Path,
         output_path: Path,
         model: str,
+        report_format: ReportFormat,
     ) -> dict[str, Any]:
-        self.log("Building report outline")
-        prompt = f"""# Idea / Brief
+        self.log("Building %s outline", report_format.label)
+        system_instruction = SYSTEM_TEMPLATE.format(
+            label=report_format.label,
+            sections=report_format.section_list,
+            guidance=report_format.guidance,
+        )
+        prompt = f"""# Target Format
+{report_format.label}: {report_format.section_list}
+
+# Idea / Brief
 {read_text(idea_path)}
 
 # Experimental Log / Observations
@@ -71,7 +87,7 @@ Produce the JSON outline now."""
         data = self.llm.generate_json(
             prompt,
             model=model,
-            system_instruction=SYSTEM_PROMPT,
+            system_instruction=system_instruction,
             temperature=0.4,
         )
         if not isinstance(data, dict):

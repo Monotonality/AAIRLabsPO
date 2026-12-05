@@ -1,0 +1,119 @@
+[
+  {
+    "title": "State of the Global Intelligent Document Processing Market 2024/2025",
+    "authors": ["Infosource"],
+    "year": 2025,
+    "entry_type": "techreport",
+    "venue": "Infosource",
+    "url": "https://www.info-source.com/state-of-the-global-intelligent-document-processing-market-2024-2025/",
+    "note": "Global IDP spending exceeded USD 8 billion in 2024 (+14.5% YoY); ~16% CAGR projected 2025-2029."
+  },
+  {
+    "title": "Intelligent Document Processing Market Size, Share, Growth, 2034",
+    "authors": ["Straits Research"],
+    "year": 2026,
+    "entry_type": "techreport",
+    "venue": "Straits Research",
+    "url": "https://straitsresearch.com/report/intelligent-document-processing-market",
+    "note": "USD 2.66B in 2025 to USD 11.58B by 2034 at 17.75% CAGR; OCR technology share 24.6% in 2025."
+  },
+  {
+    "title": "Intelligent Document Processing Market Size and Forecasts Report 2026-2035",
+    "authors": ["Global Market Insights"],
+    "year": 2026,
+    "entry_type": "techreport",
+    "venue": "GM Insights",
+    "url": "https://www.gminsights.com/industry-analysis/intelligent-document-processing-market",
+    "note": "USD 2.88B in 2025 toward USD 24.99B by 2035 at 23.94% CAGR."
+  },
+  {
+    "title": "Document Storage: How Do Most Small Businesses Store Their Documents",
+    "authors": ["Hemingway Solutions"],
+    "year": 2024,
+    "entry_type": "misc",
+    "venue": "hemingwaysolutions.net",
+    "url": "https://www.hemingwaysolutions.net/document-storage-how-do-most-small-businesses-store-their-documents/",
+    "note": "Survey of 321 SMBs/nonprofits: 34.6% filing cabinets; about one-third ECM; remainder largely PDF-on-server."
+  },
+  {
+    "title": "The Case for Going Paperless: Eye-Opening Stats on Document Management",
+    "authors": ["Alpha Software"],
+    "year": 2023,
+    "entry_type": "misc",
+    "venue": "alphasoftware.com",
+    "url": "https://www.alphasoftware.com/blog/the-case-for-going-paperless-eye-opening-stats-on-document-management",
+    "note": "Secondary summary: 45% of SMBs use paper for critical data; Adobe 2023 finding challenges for 48% of employees."
+  },
+  {
+    "title": "The State of SMB Document Management",
+    "authors": ["Xerox"],
+    "year": 2019,
+    "entry_type": "techreport",
+    "venue": "Xerox",
+    "url": "https://www.xerox.com/downloads/usa/en/office/ebook/state_of_smb_document_management.pdf",
+    "note": "Survey of more than 1,000 SMBs; 37% just started digitization; 20% keen but unaware of solutions; 81% plan workflow improvements."
+  },
+  {
+    "title": "The 2025 BILL Report: Building the Future of Finance",
+    "authors": ["BILL"],
+    "year": 2025,
+    "entry_type": "techreport",
+    "venue": "bill.com",
+    "url": "https://www.bill.com/blog/the-2025-bill-report-building-the-future-of-finance",
+    "note": "n=1,003 U.S. financial decision-makers; 90% see paperless in five years as realistic; 27% of 1-20 employee firms plan paperless by 2026 tax season."
+  },
+  {
+    "title": "Sample Digitization Pricing",
+    "authors": ["U.S. National Archives and Records Administration"],
+    "year": 2020,
+    "entry_type": "misc",
+    "venue": "archives.gov",
+    "url": "https://www.archives.gov/files/sample-digitization-pricing.pdf",
+    "note": "GSA Schedule sample ranges: B&W scanning about USD 0.04-0.07 per image; data entry USD 0.005-0.019 per keystroke."
+  },
+  {
+    "title": "Document Scanning Services Cost and ROI",
+    "authors": ["Advanced Biz Tech"],
+    "year": 2025,
+    "entry_type": "misc",
+    "venue": "advancedbiztech.com",
+    "url": "https://advancedbiztech.com/guides/document-scanning-services-cost-roi",
+    "note": "Planning ranges about USD 0.045-0.06 per page; 20,000-page example roughly USD 900-1,200."
+  },
+  {
+    "title": "Amazon Textract Pricing",
+    "authors": ["Amazon Web Services"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "aws.amazon.com",
+    "url": "https://aws.amazon.com/textract/pricing/",
+    "note": "Detect Document Text list price USD 0.0015 per page for first million pages in example region."
+  },
+  {
+    "title": "OCR API Pricing Calculator (25 APIs, 2026)",
+    "authors": ["OCRRank"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "ocrrank.com",
+    "url": "https://ocrrank.com/pricing",
+    "note": "Compiled hyperscaler OCR and extraction list prices per 1,000 pages as of December 2026."
+  },
+  {
+    "title": "Average Free-to-Paid Conversion (Freemium SaaS Benchmarks)",
+    "authors": ["Unlock SaaS"],
+    "year": 2026,
+    "entry_type": "misc",
+    "venue": "unlocksaas.com",
+    "url": "https://unlocksaas.com/benchmarks/free-to-paid-conversion",
+    "note": "Broad freemium 1-4%; narrow product-led freemium 5-15%."
+  },
+  {
+    "title": "Pricing Strategy for OCR Services",
+    "authors": ["Monetizely"],
+    "year": 2025,
+    "entry_type": "misc",
+    "venue": "getmonetizely.com",
+    "url": "https://www.getmonetizely.com/industry-services/ocr-services-maximizing-value-through-strategic-pricing",
+    "note": "OCR freemium conversion often cited around 2-5% due to integration and accuracy frictions."
+  }
+]

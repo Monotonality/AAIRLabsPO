@@ -10,10 +10,10 @@ from quickreports.agents.outline import outline_queries
 from quickreports.llm.client import LLMClient
 from quickreports.utils.files import ensure_dir, read_text, write_json, write_text
 from quickreports.utils.scholar import (
-    Paper,
-    SemanticScholarClient,
     collect_citations,
     cutoff_year,
+    default_literature_client,
+    load_manual_sources,
     to_bibtex,
 )
 
@@ -40,7 +40,8 @@ class LiteratureAgent(BaseAgent):
         logger: logging.Logger | None = None,
     ):
         super().__init__(llm, logger)
-        self.scholar = SemanticScholarClient(api_key=scholar_api_key)
+        self.scholar = default_literature_client(scholar_api_key)
+        self.backend_name = type(self.scholar).__name__
 
     def run(
         self,
@@ -52,6 +53,7 @@ class LiteratureAgent(BaseAgent):
         model: str,
         results_per_query: int = 6,
         max_papers: int = 40,
+        sources_path: Path | None = None,
     ) -> LiteratureResult:
         ensure_dir(output_dir)
         queries = outline_queries(outline)
@@ -59,10 +61,20 @@ class LiteratureAgent(BaseAgent):
             self.log("Outline has no queries; asking the model for search queries")
             queries = self._propose_queries(idea_path, model)
         queries = queries[:10]
-        self.log("Running %d literature queries", len(queries))
+        self.log(
+            "Running %d literature queries via %s",
+            len(queries),
+            self.backend_name,
+        )
 
         cutoff = cutoff_year(research_cutoff)
-        found: list[Paper] = []
+        found = []
+
+        manual = load_manual_sources(sources_path)
+        if manual:
+            self.log("Loaded %d curated sources from %s", len(manual), sources_path)
+            found.extend(manual)
+
         for query in queries:
             try:
                 results = self.scholar.search(query, limit=results_per_query)

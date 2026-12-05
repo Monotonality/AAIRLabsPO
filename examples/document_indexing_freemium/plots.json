@@ -1,0 +1,42 @@
+[
+  {
+    "kind": "bar",
+    "file": "idp_market_estimate_dispersion.png",
+    "title": "Published Global IDP Market Estimates (USD billions)",
+    "x": ["Straits 2025", "GMI 2025", "Dataintelo 2025", "Infosource 2024"],
+    "y": [2.66, 2.88, 4.2, 8.0],
+    "xlabel": "Source / year",
+    "ylabel": "USD billions",
+    "caption": "Dispersion in published IDP market sizes reflects differing inclusion of services and automation stacks."
+  },
+  {
+    "kind": "bar",
+    "file": "smb_digitization_journey.png",
+    "title": "SMB Digitization Journey (Xerox Survey Mix)",
+    "x": ["Just started", "Well advanced", "Keen, no path", "Other / later"],
+    "y": [37, 28, 20, 15],
+    "xlabel": "Stage",
+    "ylabel": "Share of respondents (%)",
+    "caption": "Xerox State of SMB Document Management survey of progressive SMBs (n>1,000). The residual share is grouped as other/later plans."
+  },
+  {
+    "kind": "bar",
+    "file": "free_tier_ocr_cost_by_backfill.png",
+    "title": "Hyperscaler Plain OCR Cost by Backfill Size",
+    "x": ["200 pg", "5k pg", "50k pg", "200k pg"],
+    "y": [0.30, 7.50, 75.0, 300.0],
+    "xlabel": "Pages OCR'd once at USD 0.0015/page",
+    "ylabel": "USD OCR cost per free user",
+    "caption": "Actriant model using hyperscaler plain-OCR list pricing; excludes storage and form-parser uplifts."
+  },
+  {
+    "kind": "bar",
+    "file": "freemium_base_case_economics.png",
+    "title": "Base-Case Year-5 Freemium Economics (USD millions)",
+    "x": ["Paid revenue", "Free variable cost", "Contribution"],
+    "y": [6.1, 0.48, 5.6],
+    "xlabel": "Component",
+    "ylabel": "USD millions / year",
+    "caption": "Actriant base case: 320k free users, 4% conversion, USD 480 ARPU, USD 1.50 free-user variable cost cap."
+  }
+]

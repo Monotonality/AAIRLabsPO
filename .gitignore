@@ -18,6 +18,9 @@ venv/
 .ruff_cache/
 .coverage
 
+# Local source packs (may contain client PII / large binaries)
+inputs/
+
 # Generated output
 outputs/
 paper_output_*/
