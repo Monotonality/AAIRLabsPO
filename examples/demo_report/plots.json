@@ -1,0 +1,25 @@
+[
+  {
+    "kind": "bar",
+    "file": "mae_comparison.png",
+    "title": "Forecast MAE by method",
+    "caption": "Mean absolute error on the 3-month test window (lower is better).",
+    "label": "fig:mae",
+    "highlight": "Seasonal + GBM",
+    "x": ["Moving average", "Seasonal naive", "Seasonal + GBM"],
+    "y": [41.8, 36.4, 29.1],
+    "xlabel": "Method",
+    "ylabel": "MAE (tickets/day)"
+  },
+  {
+    "kind": "line",
+    "file": "weekly_volume.png",
+    "title": "Average tickets by weekday",
+    "caption": "Average daily ticket volume by day of week over the test window.",
+    "label": "fig:weekday",
+    "x": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    "y": [186, 171, 165, 160, 158, 121, 118],
+    "xlabel": "Day",
+    "ylabel": "Tickets per day"
+  }
+]

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "actriant-quickreports"
+version = "0.1.0"
+description = "Multi-agent pipeline for turning raw notes into finished reports, modeled on Google Research's PaperOrchestra."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "google-genai>=1.0",
+  "openai>=1.0",
+  "python-dotenv>=1.0",
+  "requests>=2.31",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+quickreports = "quickreports.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quickreports*"]
+
+[tool.setuptools.package-data]
+quickreports = [
+  "templates/generic/*",
+  "templates/generic/assets/*",
+]
